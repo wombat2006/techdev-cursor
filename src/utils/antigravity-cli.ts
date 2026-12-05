@@ -1,6 +1,9 @@
 /**
  * Antigravity CLI (`agy`) spawn helper — Google Tier 1 provider transport.
- * Uses stdin + `--print` (prompt as CLI arg hangs on long input).
+ * Passes the prompt as `--print=<prompt>`. Since agy 1.5.x, `--print` requires an
+ * attached value and print mode no longer reads the prompt from stdin (verified
+ * 2026-12-05 on agy 1.5.24). Linux caps one argv string at 128 KiB, so longer
+ * prompts are rejected up front instead of failing inside spawn.
  */
 
 import { spawn } from 'child_process';
@@ -8,6 +11,8 @@ import { logger } from './logger';
 
 const DEFAULT_BIN = process.env.ANTIGRAVITY_CLI_BIN || 'agy';
 const DEFAULT_TIMEOUT_MS = 5 * 60 * 1000;
+/** Linux MAX_ARG_STRLEN is 128 KiB per argument; leave headroom for `--print=`. */
+const MAX_PROMPT_BYTES = 120 * 1024;
 
 export interface AgyExecuteOptions {
   model: string;
@@ -57,7 +62,13 @@ export async function executeAgyPrint(
   prompt: string,
   options: AgyExecuteOptions
 ): Promise<AgyExecuteResult> {
-  const args = ['--print', '--model', options.model];
+  const promptBytes = Buffer.byteLength(prompt, 'utf8');
+  if (promptBytes > MAX_PROMPT_BYTES) {
+    throw new Error(
+      `Antigravity CLI prompt too long: ${promptBytes} bytes (max ${MAX_PROMPT_BYTES}; agy takes the prompt as one argv string)`
+    );
+  }
+  const args = ['--model', options.model, `--print=${prompt}`];
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
   logger.info('Antigravity CLI execution start', {
@@ -84,7 +95,6 @@ export async function executeAgyPrint(
       reject(new Error(`Antigravity CLI timeout after ${timeoutMs}ms`));
     }, timeoutMs);
 
-    child.stdin?.write(prompt);
     child.stdin?.end();
 
     child.stdout?.on('data', (data: Buffer) => {

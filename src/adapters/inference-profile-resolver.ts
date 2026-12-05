@@ -45,10 +45,11 @@ const LEGACY_MODEL_ALIASES: Record<ProviderId, Record<string, string>> = {
     'gpt-5.5': 'gpt-5.5',
   },
   agy: {
-    flash: 'gemini-2.5-flash',
-    pro: 'gemini-2.5-pro',
-    'gemini-2.5-flash': 'gemini-2.5-flash',
-    'gemini-2.5-pro': 'gemini-2.5-pro',
+    // agy no longer accepts gemini-2.5-* (verified 2026-12-05); old names map to Gemini 4.
+    flash: 'gemini-4-hydrogen-medium',
+    pro: 'gemini-4-neon-high',
+    'gemini-2.5-flash': 'gemini-4-hydrogen-medium',
+    'gemini-2.5-pro': 'gemini-4-neon-high',
   },
 };
 

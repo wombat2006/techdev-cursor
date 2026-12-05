@@ -27,7 +27,7 @@ const CASES = [
     input: {
       prompt: 'Reply with exactly one word: ok',
       preset: 'fast',
-      model: 'gpt-5.5',
+      model: 'gpt-6.2-sol',
     },
   },
   {
@@ -37,7 +37,7 @@ const CASES = [
     input: {
       prompt: 'You are text-only. Reply with exactly one word: ok',
       preset: 'fast',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-flash',
     },
     workingDirectory: '/tmp',
   },

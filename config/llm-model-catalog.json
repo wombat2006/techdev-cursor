@@ -21,6 +21,47 @@
   },
   "models": [
     {
+      "id": "gpt-6.2-sol",
+      "vendor": "openai",
+      "modelFamily": "gpt-6.2",
+      "displayName": "GPT-6.2 Sol",
+      "status": "planned",
+      "tier": 4,
+      "roles": [
+        "llm_analyze",
+        "llm_cross_critique",
+        "llm_agent_edit"
+      ],
+      "modalities": [
+        "text",
+        "vision",
+        "multimodal"
+      ],
+      "presetDefault": "deep",
+      "capabilities": {
+        "reasoning": "frontier",
+        "toolUse": true,
+        "toolSearch": true,
+        "computerUse": true,
+        "compaction": false,
+        "multimodal": true,
+        "spatialReasoning": true,
+        "japaneseQuality": "good",
+        "codegen": true,
+        "longWorkflow": true
+      },
+      "transport": {
+        "invocationTypes": [
+          "codex_cli"
+        ],
+        "preferredInvocation": "codex_cli",
+        "apiSurface": "cli_only",
+        "nativeModelFlag": "gpt-6.2-sol"
+      },
+      "costHint": "flagship",
+      "notes": "Codex CLI default with ChatGPT login (gpt-5.5 rejected for ChatGPT accounts); verified 2026-12-05 on codex-cli 0.172.0"
+    },
+    {
       "id": "gpt-5.5",
       "vendor": "openai",
       "modelFamily": "gpt-5.5",
@@ -2807,10 +2848,72 @@
       "notes": "Aggregator-only in DevAssist fork"
     },
     {
-      "id": "gemini-2.5-pro",
+      "id": "gemini-4-hydrogen-medium",
       "vendor": "google",
-      "modelFamily": "gemini-2.5",
-      "displayName": "Gemini 2.5 Pro",
+      "modelFamily": "gemini-4",
+      "displayName": "Gemini 4 Hydrogen (Medium)",
+      "status": "active",
+      "tier": 1,
+      "roles": [
+        "llm_analyze"
+      ],
+      "modalities": [
+        "text",
+        "multimodal"
+      ],
+      "presetDefault": "fast",
+      "capabilities": {
+        "reasoning": "medium",
+        "multimodal": true,
+        "japaneseQuality": "good"
+      },
+      "transport": {
+        "invocationTypes": [
+          "agy_cli"
+        ],
+        "preferredInvocation": "agy_cli",
+        "apiSurface": "cli_only",
+        "nativeModelFlag": "gemini-4-hydrogen-medium"
+      },
+      "costHint": "mini",
+      "notes": "Antigravity CLI (agy) model id; verified via `agy models` + agy -p on 2026-12-05"
+    },
+    {
+      "id": "gemini-4-neon-medium",
+      "vendor": "google",
+      "modelFamily": "gemini-4",
+      "displayName": "Gemini 4 Neon (Medium)",
+      "status": "active",
+      "tier": 1,
+      "roles": [
+        "llm_analyze"
+      ],
+      "modalities": [
+        "text",
+        "multimodal"
+      ],
+      "presetDefault": "balanced",
+      "capabilities": {
+        "reasoning": "medium",
+        "multimodal": true,
+        "japaneseQuality": "good"
+      },
+      "transport": {
+        "invocationTypes": [
+          "agy_cli"
+        ],
+        "preferredInvocation": "agy_cli",
+        "apiSurface": "cli_only",
+        "nativeModelFlag": "gemini-4-neon-medium"
+      },
+      "costHint": "standard",
+      "notes": "Antigravity CLI (agy) model id; verified via `agy models` + agy -p on 2026-12-05"
+    },
+    {
+      "id": "gemini-4-neon-high",
+      "vendor": "google",
+      "modelFamily": "gemini-4",
+      "displayName": "Gemini 4 Neon (High)",
       "status": "active",
       "tier": 1,
       "roles": [
@@ -2832,15 +2935,16 @@
         ],
         "preferredInvocation": "agy_cli",
         "apiSurface": "cli_only",
-        "nativeModelFlag": "gemini-2.5-pro"
+        "nativeModelFlag": "gemini-4-neon-high"
       },
-      "costHint": "standard"
+      "costHint": "standard",
+      "notes": "Antigravity CLI (agy) model id; verified via `agy models` + agy -p on 2026-12-05"
     },
     {
-      "id": "gemini-2.5-flash",
+      "id": "gemini-4-carbon-high",
       "vendor": "google",
-      "modelFamily": "gemini-2.5",
-      "displayName": "Gemini 2.5 Flash",
+      "modelFamily": "gemini-4",
+      "displayName": "Gemini 4 Carbon (High)",
       "status": "active",
       "tier": 1,
       "roles": [
@@ -2850,9 +2954,9 @@
         "text",
         "multimodal"
       ],
-      "presetDefault": "fast",
+      "presetDefault": "critical",
       "capabilities": {
-        "reasoning": "medium",
+        "reasoning": "high",
         "multimodal": true,
         "japaneseQuality": "good"
       },
@@ -2861,9 +2965,11 @@
           "agy_cli"
         ],
         "preferredInvocation": "agy_cli",
-        "nativeModelFlag": "gemini-2.5-flash"
+        "apiSurface": "cli_only",
+        "nativeModelFlag": "gemini-4-carbon-high"
       },
-      "costHint": "mini"
+      "costHint": "frontier",
+      "notes": "Antigravity CLI (agy) model id; verified via `agy models` + agy -p on 2026-12-05"
     }
   ],
   "aliases": {
@@ -2876,8 +2982,11 @@
     "gpt-5-codex": "gpt-5-codex",
     "gpt-5-mini": "gpt-5-mini",
     "gpt-5-nano": "gpt-5-nano",
-    "gemini-pro": "gemini-2.5-pro",
-    "gemini-flash": "gemini-2.5-flash"
+    "gemini-pro": "gemini-4-neon-high",
+    "gemini-flash": "gemini-4-hydrogen-medium",
+    "gemini-2.5-pro": "gemini-4-neon-high",
+    "gemini-2.5-flash": "gemini-4-hydrogen-medium",
+    "gpt-6.2-sol": "gpt-6.2-sol"
   },
   "cookbookIndex": {
     "gpt-5-prompting-guide": [

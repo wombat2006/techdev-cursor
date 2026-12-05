@@ -2,7 +2,7 @@ import { executeAgyPrint } from '../utils/antigravity-cli';
 import type { AdapterRequest, AdapterResult, ProviderAdapter } from '../types/adapter-types';
 import { buildFullPrompt } from './inference-profile-resolver';
 
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-4-hydrogen-medium';
 
 export class AgyAdapter implements ProviderAdapter {
   readonly providerId = 'agy' as const;

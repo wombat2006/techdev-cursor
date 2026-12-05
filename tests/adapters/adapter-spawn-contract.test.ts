@@ -60,12 +60,12 @@ describe('adapter spawn contract (Contract Layer)', () => {
     const adapter = new CodexAdapter();
     await adapter.invoke({
       prompt: 'hi',
-      profile: { model: 'gpt-5.5', cot: 'off' },
+      profile: { model: 'gpt-6.2-sol', cot: 'off' },
     });
 
     expect(mockSpawn).toHaveBeenCalledWith(
       'codex',
-      expect.arrayContaining(['exec', '--model', 'gpt-5.5', '--skip-git-repo-check']),
+      expect.arrayContaining(['exec', '--model', 'gpt-6.2-sol', '--skip-git-repo-check']),
       expect.any(Object)
     );
   });
@@ -74,13 +74,13 @@ describe('adapter spawn contract (Contract Layer)', () => {
     const adapter = new AgyAdapter();
     await adapter.invoke({
       prompt: 'hi',
-      profile: { model: 'gemini-2.5-flash', cot: 'off' },
+      profile: { model: 'gemini-4-hydrogen-medium', cot: 'off' },
       workingDirectory: '/tmp',
     });
 
     expect(mockExecuteAgyPrint).toHaveBeenCalledWith(
       expect.any(String),
-      expect.objectContaining({ model: 'gemini-2.5-flash', cwd: '/tmp' })
+      expect.objectContaining({ model: 'gemini-4-hydrogen-medium', cwd: '/tmp' })
     );
   });
 });

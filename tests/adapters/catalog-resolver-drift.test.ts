@@ -46,6 +46,6 @@ describe('catalog-resolver drift (Contract Layer)', () => {
   it('explicit model aliases resolve through catalog when registered', () => {
     expect(resolveInferenceProfile('claude', { model: 'sonnet' }).model).toBe('sonnet');
     expect(resolveInferenceProfile('claude', { model: 'haiku' }).model).toBe('haiku');
-    expect(resolveInferenceProfile('agy', { model: 'gemini-flash' }).model).toBe('gemini-2.5-flash');
+    expect(resolveInferenceProfile('agy', { model: 'gemini-flash' }).model).toBe('gemini-4-hydrogen-medium');
   });
 });
